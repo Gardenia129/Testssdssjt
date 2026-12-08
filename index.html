@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="description" content="书香大使协会 2027 年会 · 年会人格测试">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="年会人格测试 · 书香大使协会 2027 年会">
+<meta property="og:description" content="20 道小题，看看今晚的你是哪一种人格。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FBF6EC'/%3E%3Cpath d='M50 38c-7-4-15-4.5-22-1.5v30c7-3 15-2.5 22 1.5 7-4 15-4.5 22-1.5V36.5c-7-3-15-2.5-22 1.5z' fill='none' stroke='%239E2B21' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M50 38v30' stroke='%23C2954A' stroke-width='3'/%3E%3C/svg%3E">
+<title>年会人格测试 · 书香大使协会 2027 年会</title>
+<style>
+:root{
+  --bg:#FBF6EC;
+  --card:#FFFDF8;
+  --ink:#3B2E24;
+  --ink-soft:#6F5F4E;
+  --muted:#95836E;
+  --red:#9E2B21;
+  --red-deep:#7A1C15;
+  --gold:#C2954A;
+  --gold-deep:#A8823C;
+  --gold-soft:#EAD9B4;
+  --line:rgba(59,46,36,.12);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,"SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --kai:"Kaiti SC",KaiTi,STKaiti,"楷体",var(--serif);
+  --shadow:0 30px 60px -36px rgba(94,57,32,.45);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(110% 70% at 50% 0%, #FFF7E7 0%, rgba(255,247,231,0) 55%),
+    radial-gradient(70% 55% at 92% 96%, #F7E5CB 0%, rgba(247,229,203,0) 60%),
+    radial-gradient(60% 60% at 4% 88%, #F6E8D3 0%, rgba(246,232,211,0) 55%),
+    linear-gradient(180deg,#FCF8F0 0%,#FAF3E6 100%);
+  background-attachment:fixed;
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+::selection{background:rgba(194,149,74,.28)}
+
+.grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+
+.app{
+  position:relative;z-index:1;
+  width:min(100%,780px);
+  margin:0 auto;
+  padding:clamp(18px,4vw,40px) clamp(16px,4vw,32px) 44px;
+  min-height:100svh;
+}
+
+/* ---------- 屏幕切换 ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .55s cubic-bezier(.2,.7,.25,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- 通用 ---------- */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.76rem;letter-spacing:.3em;color:var(--muted);
+}
+.eyebrow i{display:inline-block;width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid transparent;border-radius:999px;
+  padding:14px 26px;font-size:.97rem;letter-spacing:.06em;
+  cursor:pointer;white-space:nowrap;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,color .25s ease;
+}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn-primary{
+  color:#FFF7EA;
+  background:linear-gradient(160deg,#AF3A2B 0%,#8E2118 58%,#7C1B13 100%);
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 16px 32px -16px rgba(126,27,19,.62), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(126,27,19,.7), inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn-ghost{
+  background:rgba(255,253,248,.6);
+  border-color:rgba(59,46,36,.16);
+  color:var(--ink-soft);
+}
+.btn-ghost:hover{border-color:rgba(158,43,33,.32);color:var(--red-deep);background:#FFFDF8}
+.btn-lg{padding:17px 44px;font-size:1.02rem;letter-spacing:.18em}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,254,250,.97),rgba(255,251,243,.97));
+  border:1px solid rgba(158,43,33,.10);
+  border-radius:24px;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- 首页 ---------- */
+.intro.active{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  min-height:calc(100svh - 84px);
+  padding:16px 0 28px;
+}
+.intro.active::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(620px,130vw);height:min(620px,130vw);
+  left:50%;top:34%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(226,178,110,.20) 0%,rgba(226,178,110,0) 62%);
+  filter:blur(6px);
+}
+.emblem{width:92px;height:92px;color:var(--gold);margin-bottom:22px;opacity:.9}
+.emblem svg{width:100%;height:100%;display:block}
+.hero-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.7rem,9.5vw,4.2rem);
+  letter-spacing:.1em;line-height:1.14;
+  color:var(--ink);
+  margin-top:24px;
+  padding-left:.1em;
+}
+.hero-title em{font-style:normal;color:var(--red)}
+.hero-brush{display:block;width:min(300px,80%);height:14px;margin:4px auto 0;opacity:.6}
+.hero-theme{
+  font-family:var(--kai);
+  font-size:clamp(1.02rem,3.2vw,1.24rem);
+  color:var(--ink-soft);
+  letter-spacing:.14em;
+  margin-top:24px;
+}
+.hero-desc{
+  max-width:34em;
+  font-size:.94rem;line-height:1.95;color:var(--muted);
+  margin-top:16px;letter-spacing:.03em;
+}
+.meta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.meta{
+  font-size:.78rem;letter-spacing:.1em;color:var(--ink-soft);
+  border:1px solid rgba(59,46,36,.13);
+  background:rgba(255,253,248,.55);
+  padding:6px 14px;border-radius:999px;
+}
+.start-wrap{margin-top:34px}
+.start-arrow{display:inline-block;transition:transform .25s ease}
+.btn-primary:hover .start-arrow{transform:translateX(4px)}
+.micro{
+  max-width:100%;padding:0 8px;line-height:1.85;text-wrap:balance;
+  margin-top:20px;font-size:.76rem;letter-spacing:.12em;color:#A5937D;
+}
+
+/* ---------- 答题页 ---------- */
+.quiz-top{margin-bottom:16px}
+.quiz-meta{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.q-idx{font-family:var(--serif);font-size:.9rem;letter-spacing:.1em;color:var(--ink-soft)}
+.q-idx b{font-size:1.35rem;font-weight:700;color:var(--red-deep);letter-spacing:.04em}
+.q-idx .slash{margin:0 7px;color:var(--gold)}
+.q-done{font-size:.76rem;letter-spacing:.1em;color:var(--muted)}
+.progress{height:5px;border-radius:99px;background:rgba(59,46,36,.09);overflow:hidden}
+.progress i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold) 0%,#B4452F 58%,var(--red-deep) 100%);
+  transition:width .5s cubic-bezier(.3,.7,.3,1);
+}
+
+.question-card{position:relative;padding:clamp(22px,4.5vw,34px);overflow:hidden}
+.question-card.swap{animation:cardSwap .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes cardSwap{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q-watermark{
+  position:absolute;top:-8px;right:14px;
+  font-family:var(--serif);font-size:112px;line-height:1;
+  color:rgba(158,43,33,.055);letter-spacing:-.04em;
+  pointer-events:none;user-select:none;
+}
+.q-text{
+  position:relative;
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.14rem,3.4vw,1.36rem);
+  line-height:1.68;letter-spacing:.02em;
+  padding-right:8px;
+  margin-bottom:16px;
+  text-wrap:balance;
+}
+.legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;
+  font-size:.77rem;letter-spacing:.05em;color:var(--muted);
+  margin-bottom:16px;
+}
+.legend-item{display:inline-flex;align-items:center;gap:7px}
+.legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.legend .dot.most{background:var(--red)}
+.legend .dot.second{background:var(--gold)}
+.legend-item em{font-style:normal;color:var(--gold-deep);font-family:var(--serif)}
+.legend-hint{margin-left:auto;color:var(--gold-deep);letter-spacing:.04em;transition:color .2s}
+.legend-hint.ready{color:#6F8A6A}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{
+  position:relative;
+  display:flex;align-items:flex-start;gap:12px;
+  width:100%;text-align:left;
+  padding:13px 15px;
+  border-radius:16px;
+  background:rgba(255,255,255,.55);
+  border:1px solid rgba(59,46,36,.10);
+  font-size:.95rem;line-height:1.62;color:var(--ink);
+  cursor:pointer;
+  animation:optIn .38s cubic-bezier(.2,.7,.3,1) backwards;
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+@keyframes optIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (hover:hover){
+  .opt:hover{
+    border-color:rgba(158,43,33,.3);
+    background:#FFFDF8;
+    transform:translateY(-1px);
+    box-shadow:0 12px 26px -22px rgba(94,57,32,.55);
+  }
+}
+.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opt .chip{
+  flex:none;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:.95rem;line-height:1;
+  color:var(--ink-soft);
+  background:rgba(59,46,36,.05);
+  border:1px solid rgba(59,46,36,.09);
+  margin-top:1px;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.opt-text{flex:1;padding-top:2px}
+.opt.is-most{
+  border-color:rgba(158,43,33,.55);
+  background:linear-gradient(180deg,#FFF8F5,#FDEFEA);
+  box-shadow:0 12px 26px -22px rgba(158,43,33,.7);
+}
+.opt.is-most .chip{
+  background:linear-gradient(160deg,#B23A2C,#8C1F17);
+  border-color:transparent;color:#FFF6E9;
+}
+.opt.is-most::after{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--red);
+}
+.opt.is-second{
+  border-color:rgba(194,149,74,.62);
+  background:linear-gradient(180deg,#FFFCF4,#FBF2DF);
+}
+.opt.is-second .chip{
+  background:linear-gradient(160deg,#D9B56B,#BF9142);
+  border-color:transparent;color:#3B2E24;
+}
+.opt.is-second::after{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--gold);
+}
+
+.quiz-nav{display:flex;gap:12px;justify-content:space-between;margin-top:20px}
+.quiz-nav .btn{flex:1}
+#btn-prev{flex:0 0 auto;min-width:104px}
+#btn-next{flex:1}
+
+/* ---------- 结果页 ---------- */
+.result-hero{
+  text-align:center;
+  padding:clamp(18px,4.5vw,32px) 6px 26px;
+}
+.result-hero .eyebrow{letter-spacing:.34em}
+.type-name{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.45rem,9.5vw,3.7rem);
+  line-height:1.22;letter-spacing:.06em;
+  color:var(--red-deep);
+  margin-top:18px;
+}
+.type-name .bang{font-size:.66em;color:var(--gold-deep);letter-spacing:0}
+.type-quote{
+  font-family:var(--kai);
+  font-size:clamp(.98rem,3vw,1.16rem);
+  line-height:1.95;letter-spacing:.03em;
+  color:var(--ink-soft);
+  margin-top:14px;
+  padding:0 6px;
+}
+.type-quote .dash{color:var(--gold);margin-right:4px}
+.type-quote .q-seg{display:inline-block;max-width:100%}
+.kw-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.kw{
+  font-size:.79rem;letter-spacing:.08em;color:var(--red-deep);
+  background:rgba(158,43,33,.055);
+  border:1px solid rgba(158,43,33,.12);
+  padding:5px 13px;border-radius:999px;
+}
+
+.radar-card{padding:clamp(20px,4vw,30px);margin-top:4px}
+.card-head{text-align:center}
+.card-head h3{
+  font-family:var(--serif);font-size:1.1rem;font-weight:600;
+  letter-spacing:.14em;color:var(--ink);
+}
+.card-head p{font-size:.76rem;letter-spacing:.08em;color:var(--muted);margin-top:7px}
+.radar-wrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
+.radar-wrap svg{width:min(100%,520px);height:auto;display:block;overflow:visible}
+.radar-scale{
+  margin-top:-2px;text-align:center;
+  font-size:.7rem;letter-spacing:.1em;color:#B08A45;
+}
+.radar-name{font-family:var(--sans);font-size:15px;fill:#6F5F4E;letter-spacing:.06em}
+.radar-val{font-family:var(--serif);font-size:12px;fill:#B08A45;letter-spacing:.03em}
+
+.dim-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.dim-row{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:12px}
+.dim-name{font-size:.85rem;letter-spacing:.06em;color:var(--ink-soft);white-space:nowrap}
+.dim-name em{
+  font-style:normal;font-size:.66rem;letter-spacing:.06em;
+  color:var(--red-deep);background:rgba(158,43,33,.07);
+  border-radius:999px;padding:2px 7px;margin-left:6px;
+}
+.dim-track{height:6px;border-radius:99px;background:rgba(59,46,36,.08);overflow:hidden}
+.dim-track i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#D9B772,#B4452F);
+  transition:width .9s cubic-bezier(.2,.7,.25,1);
+}
+.dim-row.top .dim-name{color:var(--red-deep);font-weight:600}
+.dim-row.top .dim-track i{background:linear-gradient(90deg,#DCAE62,#9E2B21)}
+.dim-val{
+  font-family:var(--serif);font-size:.88rem;color:var(--muted);
+  text-align:right;letter-spacing:.02em;
+}
+
+/* 第二、第三人格 */
+.also{margin-top:28px}
+.also-title{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  text-align:center;font-family:var(--kai);
+  font-size:.96rem;letter-spacing:.14em;color:var(--ink-soft);
+}
+.also-title::before,.also-title::after{
+  content:"";width:26px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,149,74,.55));
+}
+.also-title::after{background:linear-gradient(90deg,rgba(194,149,74,.55),transparent)}
+.also-grid{display:grid;gap:10px;margin-top:14px}
+@media (min-width:640px){.also-grid{grid-template-columns:1fr 1fr}}
+.also-card{
+  background:linear-gradient(180deg,rgba(255,253,248,.92),rgba(253,247,236,.92));
+  border:1px solid rgba(194,149,74,.26);
+  border-radius:18px;padding:14px 16px;text-align:left;
+}
+.also-head{display:flex;align-items:center;gap:10px}
+.also-rank{
+  flex:none;width:23px;height:23px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--serif);font-size:.76rem;color:#FFF9EE;
+  background:linear-gradient(160deg,#D9B56B,#BE9040);
+}
+.also-name{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ink);letter-spacing:.03em}
+.also-score{margin-left:auto;font-family:var(--serif);font-size:.8rem;color:var(--gold-deep);letter-spacing:.02em}
+.also-quote{font-family:var(--kai);font-size:.85rem;line-height:1.78;color:var(--ink-soft);margin-top:8px;letter-spacing:.02em}
+
+/* 人格得分排行 */
+.rank-card{padding:clamp(20px,4vw,30px);margin-top:16px}
+.rank-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rank-row{display:grid;grid-template-columns:26px 92px 1fr 36px;align-items:center;gap:10px}
+.rank-no{font-family:var(--serif);font-size:.76rem;color:#B3A18A;letter-spacing:.04em}
+.rank-name{font-size:.83rem;letter-spacing:.02em;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-track{height:5px;border-radius:99px;background:rgba(59,46,36,.07);overflow:hidden}
+.rank-track i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#E4CFA0,#C2954A);
+  transition:width .9s cubic-bezier(.2,.7,.25,1);
+}
+.rank-score{font-family:var(--serif);font-size:.82rem;color:var(--muted);text-align:right;letter-spacing:.02em}
+.rank-row.r1 .rank-no,.rank-row.r1 .rank-score{color:var(--red-deep);font-weight:700}
+.rank-row.r1 .rank-name{color:var(--red-deep);font-weight:600}
+.rank-row.r1 .rank-track i{background:linear-gradient(90deg,#D9B772,#9E2B21)}
+.rank-row.r2 .rank-no,.rank-row.r3 .rank-no{color:var(--gold-deep);font-weight:600}
+.rank-row.r2 .rank-name,.rank-row.r3 .rank-name{color:var(--ink)}
+.rank-row.r2 .rank-track i,.rank-row.r3 .rank-track i{background:linear-gradient(90deg,#E4CFA0,#C2954A)}
+
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.result-note{
+  text-align:center;font-family:var(--kai);
+  font-size:.92rem;color:var(--muted);letter-spacing:.08em;
+  margin-top:30px;line-height:1.9;text-wrap:balance;
+}
+.footnote{
+  text-align:center;font-size:.74rem;letter-spacing:.1em;color:#A5937D;
+  margin-top:14px;line-height:1.9;
+}
+.link-btn{
+  display:block;margin:16px auto 0;
+  background:none;border:none;cursor:pointer;
+  font-size:.78rem;letter-spacing:.12em;color:var(--muted);
+  text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(149,131,110,.4);
+}
+.link-btn:hover{color:var(--red-deep)}
+
+/* ---------- 提示 & 彩纸 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;z-index:30;
+  transform:translate(-50%,16px);
+  background:rgba(59,46,36,.93);color:#FFF6E9;
+  padding:11px 22px;border-radius:999px;
+  font-size:.85rem;letter-spacing:.05em;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;
+  box-shadow:0 16px 30px -16px rgba(59,46,36,.6);
+  white-space:nowrap;max-width:calc(100vw - 40px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.confetti{
+  position:fixed;top:-24px;z-index:5;pointer-events:none;
+  border-radius:2px;opacity:.9;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(108vh) rotate(560deg);opacity:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .confetti{display:none}
+}
+
+@media (max-width:520px){
+  .legend{gap:6px 12px}
+  .legend-hint{flex-basis:100%;margin-left:0}
+  .dim-row{grid-template-columns:96px 1fr 42px;gap:10px}
+  .rank-row{grid-template-columns:24px 84px 1fr 32px;gap:8px}
+  .quiz-nav .btn{padding:14px 18px}
+  #btn-prev{min-width:88px}
+}
+
+@media (min-width:1024px){
+  .intro.active{min-height:calc(100svh - 120px)}
+  .emblem{width:104px;height:104px;margin-bottom:24px}
+  .hero-title{font-size:4.6rem}
+  .hero-theme{font-size:1.3rem}
+  .hero-desc{font-size:1rem}
+  .meta{font-size:.8rem}
+  .start-wrap{margin-top:38px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ================= 首页 ================= -->
+  <section class="screen intro active" id="screen-intro">
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1" opacity=".45"/>
+        <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width=".8" opacity=".3" stroke-dasharray="1.5 5"/>
+        <path d="M50 41c-6.5-4-14-4.6-20-1.6v26c6-3 13.5-2.4 20 1.6 6.5-4 14-4.6 20-1.6v-26c-6-3-13.5-2.4-20 1.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M50 41v26" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+        <path d="M50 15.5l1.9 4.4 4.8.5-3.6 3.3 1 4.7-4.1-2.5-4.1 2.5 1-4.7-3.6-3.3 4.8-.5z" fill="#9E2B21" opacity=".75"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow"><i></i>北京理工大学 · 书香大使协会<i></i></p>
+
+    <h1 class="hero-title">年会<em>人格</em>测试</h1>
+    <svg class="hero-brush" viewBox="0 0 300 16" aria-hidden="true">
+      <defs>
+        <linearGradient id="brushGrad" x1="0" x2="300" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#C2954A" stop-opacity="0"/>
+          <stop offset=".18" stop-color="#C2954A"/>
+          <stop offset=".82" stop-color="#9E2B21"/>
+          <stop offset="1" stop-color="#9E2B21" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M6 11C56 4.5 132 3.5 294 8.5" stroke="url(#brushGrad)" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+
+    <p class="hero-theme">「用心用情创造，共赴幸福生活」</p>
+
+    <p class="hero-desc">
+      今晚的书香与灯火里，藏着很多种可爱的人。<br>
+      回答 20 道小题，看看哪一种，最像此刻的你。
+    </p>
+
+    <div class="meta-row">
+      <span class="meta">20 道题</span>
+      <span class="meta">双选作答</span>
+      <span class="meta">约 3 分钟</span>
+    </div>
+
+    <div class="start-wrap">
+      <button class="btn btn-primary btn-lg" id="btn-start" type="button">
+        进入测试<span class="start-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <p class="micro">本测试仅供年会娱乐 · 每一种人格，都是今夜的光</p>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="screen" id="screen-quiz" aria-label="答题">
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <span class="q-idx"><b id="q-now">01</b><span class="slash">/</span><span id="q-all">20</span></span>
+        <span class="q-done" id="q-done">已答 0 题</span>
+      </div>
+      <div class="progress"><i id="q-bar"></i></div>
+    </div>
+
+    <div class="card question-card" id="q-card">
+      <span class="q-watermark" id="q-wm" aria-hidden="true">01</span>
+      <h2 class="q-text" id="q-text"></h2>
+
+      <div class="legend">
+        <span class="legend-item"><i class="dot most"></i><b>①</b> 最符合 <em>+2</em></span>
+        <span class="legend-item"><i class="dot second"></i><b>②</b> 其次符合 <em>+1</em></span>
+        <span class="legend-hint" id="q-hint">先选出「最符合」的一项</span>
+      </div>
+
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="btn-prev" type="button">上一题</button>
+      <button class="btn btn-primary" id="btn-next" type="button" disabled>下一题</button>
+    </div>
+  </section>
+
+  <!-- ================= 结果 ================= -->
+  <section class="screen" id="screen-result" aria-label="测试结果">
+    <div class="result-hero">
+      <p class="eyebrow"><i></i>你是<i></i></p>
+      <h1 class="type-name" id="res-name"></h1>
+      <p class="type-quote" id="res-quote"></p>
+      <div class="kw-row" id="res-kw"></div>
+    </div>
+
+    <div class="also">
+      <p class="also-title">你还有可能是——</p>
+      <div class="also-grid" id="also-grid"></div>
+    </div>
+
+    <div class="card radar-card">
+      <div class="card-head">
+        <h3>你的年会能量雷达</h3>
+        <p>五个维度 · 数值为占总能量的比例</p>
+      </div>
+      <div class="radar-wrap" id="radar-wrap"></div>
+      <ul class="dim-list" id="dim-list"></ul>
+    </div>
+
+    <div class="card rank-card">
+      <div class="card-head">
+        <h3>人格得分排行</h3>
+        <p>每题 +2 / +1 累计 · 按总分从高到低</p>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" id="btn-share" type="button">复制分享文案</button>
+      <button class="btn btn-ghost" id="btn-again" type="button">再测一次</button>
+    </div>
+
+    <p class="result-note">每一种人格，都是今夜不可或缺的光。</p>
+    <p class="footnote">北京理工大学 · 书香大使协会 · 2027 年会</p>
+    <button class="link-btn" id="btn-home" type="button">回到首页</button>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   数据区
+   ---------------------------------------------------------------------
+   10 种人格：name 名称 / keywords 关键词 / quote 一句话描述
+   ===================================================================== */
+const TYPE_ORDER = ['atmo','bkmk','shot','star','snack','lazy','nook','mascot','maker','guard'];
+
+const TYPES = {
+  atmo:  { name:'人形气氛灯', keywords:['活跃','热情','捧场','带动气氛'], quote:'你是全场的氛围开关，负责把热闹点燃' },
+  bkmk:  { name:'破冰小书签', keywords:['健谈','爱聊天','串联大家'],       quote:'你是天生的外交官，谈笑间将大家凝聚在一起' },
+  shot:  { name:'时光采风员', keywords:['爱拍照','爱记录','朋友圈长文'],   quote:'你收集着今夜的星光，让它们在记忆的长河里永不褪色' },
+  star:  { name:'C位候选人',  keywords:['勇敢表达','即兴超强','闪亮大方'], quote:'你的出现，让年会有了主角，让今夜有了高光' },
+  snack: { name:'茶歇小雷达', keywords:['锁定零食','疯狂吃吃吃'],         quote:'你精准定位茶歇，像雷达锁定幸福' },
+  lazy:  { name:'快乐躺平官', keywords:['随缘','佛系','慢享快乐'],         quote:'你不争不抢，随遇而安，把快乐调成“静音模式”' },
+  nook:  { name:'角落藏书家', keywords:['安静','深度参与','默默观察'],     quote:'你虽不在C位，却看得见全场最有趣的细节' },
+  mascot:{ name:'人气吉祥物', keywords:['好合影','超有梗','人人都认识'],   quote:'你有一种让人放心的亲和力，热闹里有你，冷场时也有你' },
+  maker: { name:'现场造乐师', keywords:['点子多','爱共创','超有梗'],       quote:'你不按剧本出牌，而是创造自己的剧本' },
+  guard: { name:'流程守护神', keywords:['后勤保障','默默付出','控流程'],   quote:'你是年会的隐形骨架，让每一个流程稳稳落地' }
+};
+
+/* 5 个雷达维度 */
+const DIMS = [
+  { id:'social', name:'社交引力' },
+  { id:'stage',  name:'舞台张力' },
+  { id:'create', name:'共创脑洞' },
+  { id:'detail', name:'细节感知' },
+  { id:'relax',  name:'松弛指数' }
+];
+
+/* 人格 → 维度映射（一个人格可对应多个维度） */
+const TYPE_DIMS = {
+  atmo:  ['social','stage'],
+  bkmk:  ['social'],
+  shot:  ['create','detail'],
+  star:  ['stage'],
+  snack: ['relax'],
+  lazy:  ['relax'],
+  nook:  ['detail'],
+  mascot:['social'],
+  maker: ['create'],
+  guard: ['detail']
+};
+
+/* 20 道题：text 题干，options 依次为 A–E，type 指向对应人格 */
+const QUESTIONS = [
+  { text:'年会开始前 30 分钟你就到了，环顾四周，你最可能先干嘛去？', options:[
+    { text:'化身“现场监工”，看一眼流程单，顺手检查下物资有没有少、话筒有没有电', type:'guard' },
+    { text:'眼神直接锁定茶歇区，趁着还没人，“先替大家尝尝”今天的零食和饮料合不合胃口', type:'snack' },
+    { text:'哪热闹往哪凑，到处溜达着跟早到的人打招呼：“哎你来得挺早啊！”', type:'bkmk' },
+    { text:'找个不起眼的位置坐下，先观察一下现场的动静', type:'nook' },
+    { text:'直奔舞台或后台，先试试麦、走个台，找找待会儿上台的 C 位感觉', type:'star' }
+  ]},
+  { text:'进场选座位，你最喜欢在哪个位置？', options:[
+    { text:'舞台正前方的第一排！视野好，方便随时跟台上互动、带头鼓掌', type:'atmo' },
+    { text:'找光线最绝、构图最好的位置，绝对是全场出片的黄金机位', type:'shot' },
+    { text:'随便找把椅子，哪空着就瘫在哪，主打一个惬意', type:'lazy' },
+    { text:'往熟人堆里一扎，一坐下立马被大家包围着叽叽喳喳', type:'mascot' },
+    { text:'坐靠过道或边缘的地方，方便随时起身串场、拉人玩游戏', type:'maker' }
+  ]},
+  { text:'工作人员刚喊了一句“茶歇开放啦”，你的第一反应是？', options:[
+    { text:'一个箭步冲在最前面，精准锁定全场最好吃的那几样', type:'snack' },
+    { text:'大手一挥招呼大家：“快来快来，这儿还有位置，大家别客气！”', type:'mascot' },
+    { text:'端着盘子先找角度：“哎别动！这盘摆得太好看了，我先拍两张发群里”', type:'shot' },
+    { text:'慢悠悠地排着队，端杯热饮，等下波人少了再去拿', type:'lazy' },
+    { text:'端着吃的顺势坐到不太熟的同学旁边：“尝尝这个，你家是哪的呀？”', type:'bkmk' }
+  ]},
+  { text:'游戏环节突然冷场，主持人也有点卡壳，你会？', options:[
+    { text:'第一个鼓掌起哄，先把场子热起来', type:'atmo' },
+    { text:'干脆上台救个场，接个话，顺理成章把场面接过来', type:'star' },
+    { text:'灵机一动，临时改个规则，加个玩法', type:'maker' },
+    { text:'在台下疯狂给主持人递眼神，赶紧把道具塞过去，悄悄提醒下一步', type:'guard' },
+    { text:'先观察谁需要帮忙，再悄悄搭把手，或者帮着 cue 一下漏掉的环节', type:'nook' }
+  ]},
+  { text:'现场突然因为换设备空出了 10 分钟，这段时间你会怎么度过？', options:[
+    { text:'赶紧提议：“哎，这么好的机会，咱们来玩个即兴接龙/击鼓传花吧！”', type:'maker' },
+    { text:'赶紧掏出手机：“来来来，趁现在人都在，咱们赶紧补一张大合影！”', type:'shot' },
+    { text:'拿起麦克风或者打开手机外放，放个 BGM 带大家唱两句，绝不让场子冷下来', type:'atmo' },
+    { text:'太好了，刚好可以瘫在椅子上放空一会儿，或者再去拿两块小蛋糕', type:'lazy' },
+    { text:'安静地看着大家发挥，偶尔被台上的梗逗笑，觉得这种小插曲也挺有趣', type:'nook' }
+  ]},
+  { text:'年会现场，你旁边坐了一个/碰到一个眼熟但不太熟的同学，你更可能？', options:[
+    { text:'直接大大方方打个招呼，简单介绍下自己，三言两语就跟人聊上了', type:'bkmk' },
+    { text:'顺口夸一句对方的穿搭或发型，或者开个恰到好处的小玩笑，让人一下觉得你特亲切', type:'mascot' },
+    { text:'完全不怯场，直接抛个最近的热门话题或梗过去，主打一个自信大方', type:'star' },
+    { text:'顺手抓把零食递过去：“尝尝这个，那边茶歇刚上的，特好吃！”借着吃的打开话匣子', type:'snack' },
+    { text:'感觉对方有点插不上话，主动领着 TA 去找你们共同认识的朋友，帮 TA 融入进圈子', type:'guard' }
+  ]},
+  { text:'走在年会现场，你最容易在什么地方“走不动道”？', options:[
+    { text:'闻到香味就走不动了，得赶紧去看看茶歇区今天上了什么好吃的', type:'snack' },
+    { text:'看到新奇的游戏道具或装置，脑子里立马开始盘算“这还能怎么玩、怎么加点新花样”', type:'maker' },
+    { text:'一看到那种特别好玩、特别能聊的朋友，就忍不住想过去凑个热闹、搭个话', type:'mascot' },
+    { text:'目光忍不住往舞台中心飘，看看今天是谁在那儿闪闪发光', type:'star' },
+    { text:'一眼捕捉到绝佳的出片背景，心里已经开始盘算待会儿拉谁来这儿拍照了', type:'shot' }
+  ]},
+  { text:'年会结束当晚，你的朋友圈更可能是哪种画风？', options:[
+    { text:'发个九宫格大合影，配文“今晚太嗨了！大家都太棒了，气氛绝佳！”', type:'atmo' },
+    { text:'发一段走心小长文，挨个 @ 今晚聊得超开心的新朋友和老朋友', type:'bkmk' },
+    { text:'精修九图加一段浪漫文案，今晚的星光和大家的笑脸一张都不能少', type:'shot' },
+    { text:'不爱发朋友圈，或者只发一首契合心境的歌，自己心里美滋滋就行', type:'lazy' },
+    { text:'不发九宫格，只在深夜发两三句心里话，设置仅部分人可见', type:'nook' }
+  ]},
+  { text:'年会散场，大家都准备穿外套走人了，你在干嘛？', options:[
+    { text:'化身最后走的“扫地僧”，帮着搬桌子、关灯、查设备，确认一切妥当才放心离开', type:'guard' },
+    { text:'想走但走不掉，一路往外走一路被拉着，“哎等等，咱们加个微信！”', type:'mascot' },
+    { text:'跟人站在门口聊得热火朝天，冷风里都能再续上半小时，就是舍不得说拜拜', type:'bkmk' },
+    { text:'悄悄溜出人群，深藏功与名，回去躺平慢慢回味今晚的快乐', type:'lazy' },
+    { text:'站在旁边，静静看着大家散去，把那些没人注意的有趣瞬间，全都装在脑子里带走', type:'nook' }
+  ]},
+  { text:'如果年会结束后，你听到大家在群里讨论，最希望听到别人怎么夸你？', options:[
+    { text:'“今晚这气氛绝了，多亏有你一直在热场，全程没冷过！”', type:'atmo' },
+    { text:'“你今天也太亮眼了吧！台风绝了，狠狠被你圈粉了。”', type:'star' },
+    { text:'“群里你发的那些图也太好看了！简直是咱年会的御用摄影师。”', type:'shot' },
+    { text:'“今晚你临时想的那个点子太好玩了，大家全玩嗨了~”', type:'maker' },
+    { text:'“今天这流程特别顺，一点没乱，幕后大佬们辛苦啦——”', type:'guard' }
+  ]},
+  { text:'如果有抽奖环节，你的状态更像？', options:[
+    { text:'边吃茶歇边等，中不中再说', type:'snack' },
+    { text:'默默坐直身体，已经在脑子里排练等会儿上台领奖该摆什么 pose、说什么感言了', type:'star' },
+    { text:'就算不是自己中，也能用掌声让全场沸腾，气氛绝对不能掉', type:'atmo' },
+    { text:'随缘，中了是惊喜，不中也没关系~', type:'lazy' },
+    { text:'抓着旁边人的胳膊疯狂摇晃：“是不是你！是不是你！”，搞得周围一圈人都跟着紧张又兴奋', type:'mascot' }
+  ]},
+  { text:'年会进行中，大家起哄要临时加一个即兴小游戏，你更倾向于扮演什么角色？', options:[
+    { text:'积极参与，顺便把不熟的人也拉进游戏里，毕竟玩一次游戏就认识了', type:'bkmk' },
+    { text:'站在旁边找好角度，负责拍下大家玩游戏的爆笑瞬间，准备做成表情包', type:'shot' },
+    { text:'提议临时改改游戏规则，或者加个有意思的惩罚，让场面更好玩', type:'maker' },
+    { text:'负责递道具、放背景音乐，或者给大家讲讲规则，保证游戏不乱套', type:'guard' },
+    { text:'坐在台下看大家闹，偶尔抛出一句一针见血的吐槽或神接梗', type:'nook' }
+  ]},
+  { text:'现场溜达时，发现有个同学一个人坐在角落有点落单，你更可能？', options:[
+    { text:'端着零食走过去：“吃不吃这个小蛋糕？我跟你说那边那个特好吃”，用吃的开启话匣子', type:'snack' },
+    { text:'直接走过去搭话：“嘿，你是哪个部的？走，我带你认识几个超有意思的朋友”', type:'bkmk' },
+    { text:'大步迈过去拍拍 TA：“别一个人待着啦，走，去中间那个最热闹的局一起玩”', type:'atmo' },
+    { text:'默默留意 TA 的动向，如果 TA 确实显得有点尴尬，再找个合适的时机自然地过去搭把手', type:'nook' },
+    { text:'悄悄去把工作人员或者 TA 的熟人叫过来，让 TA 能顺利融入', type:'guard' }
+  ]},
+  { text:'年会现场突然需要一个临时小任务（比如大家一起布置个拍照角，或者拼个大拼图），你会怎么参与？', options:[
+    { text:'听指挥，帮着搬搬抬抬、对一下细节，保证任务顺利完成', type:'guard' },
+    { text:'出个鬼点子，提议把这个任务变成一个有趣的小挑战或小比赛', type:'maker' },
+    { text:'第一个举手直接顶上，大方配合工作人员把任务快速搞定', type:'star' },
+    { text:'一边帮忙一边顺手把旁边的零食茶水端过来，主打一个干活干饭两不误', type:'snack' },
+    { text:'招呼大家“走走走一起去”，拉着周围原本不想动的人一起搭把手', type:'mascot' }
+  ]},
+  { text:'年会前一天晚上，你躺在床上最期待明天发生什么？', options:[
+    { text:'期待全场燃爆，大家笑得前仰后合，麦克风差点被欢呼声震掉', type:'atmo' },
+    { text:'期待能拍到几百张高光照片，回去慢慢剪视频、做表情包、修图、发小作文', type:'shot' },
+    { text:'期待和各种好久没见的搭子碰头，顺便再认识几个有意思的新面孔', type:'bkmk' },
+    { text:'满脑子都是：明天茶歇到底有什么？有没有我馋了好久的那家小蛋糕？', type:'snack' },
+    { text:'没啥特别要准备的，带个人带张嘴，跟着大家一起乐呵就完事了', type:'lazy' }
+  ]},
+  { text:'现场 BGM 突然换成了你很熟的嗨歌，你的第一反应是？', options:[
+    { text:'根本坐不住，脚趾头跟着打拍子，第一个跟着大声哼唱的人', type:'atmo' },
+    { text:'蠢蠢欲动，听到熟悉的旋律就想抢话筒：“这首我会！让我上去唱两句！”', type:'star' },
+    { text:'抓着旁边熟或不熟的朋友：“来呀来呀，一起晃！”，瞬间把旁边人也带入氛围', type:'mascot' },
+    { text:'灵机一动：“这歌大家都会吧？咱们直接来个全场大合唱，或者一人一句接下去怎么样？”', type:'maker' },
+    { text:'靠在椅子上闭着眼睛听，觉得这种轻飘飘的音乐配上现在的氛围，挺享受的', type:'lazy' }
+  ]},
+  { text:'到了全场大合影环节，镜头扫过来的那一刻，你在干嘛？', options:[
+    { text:'主动化身“战地记者”，找角度、调光线，指挥大家：“看我看我，1、2、3，茄子！”', type:'shot' },
+    { text:'永远是照片里表情最搞怪、笑最开心的那个，还要拉着旁边人一起比个大大的耶', type:'mascot' },
+    { text:'被叫去拍照时可能有点不好意思，只默默比个小小的耶，但看到合照心里超级暖', type:'nook' },
+    { text:'发现少了一个人，赶紧满场大喊：“哎谁谁谁，快过来！就差你啦，一起拍！”', type:'bkmk' },
+    { text:'站在最前面大喊一声：“大家别动！人都齐了，赶紧先来个大合照！”', type:'atmo' }
+  ]},
+  { text:'年会上的互动小游戏结束了，你的状态更像？', options:[
+    { text:'觉得规则还能更好玩，赢了想加码，输了抓耳挠腮：“不行不行，刚才规则没讲清楚，再来一局！”', type:'maker' },
+    { text:'坐在一旁看大家急得跳脚或者大笑，自己也跟着抿嘴乐，觉得这比亲自玩还有意思', type:'nook' },
+    { text:'赢了嘿嘿一笑，输了耸耸肩：“没事，重在参与嘛，待会儿吃顿好的补回来。”', type:'lazy' },
+    { text:'胜负欲稍稍燃起，这次输了没关系，暗下决心下次一定要把场子找回来！', type:'star' },
+    { text:'拿着小本本认真记分，或者充当裁判：“哎哎，刚才那个动作犯规了啊！”', type:'guard' }
+  ]},
+  { text:'散场后有人提议去吃海底捞/唱K（二场），你会？', options:[
+    { text:'瞬间来精神：“走走走！我知道有家店特好吃，我来拉群统计人数！”', type:'bkmk' },
+    { text:'本来有点累想回宿舍，结果被一群人架着胳膊：“你今天不去可不行，走走走！”', type:'mascot' },
+    { text:'“二场去哪？要不找个好看的地方，我们再去拍一组大片。”', type:'shot' },
+    { text:'有人拽我就去凑个热闹，没人拽我就回宿舍舒舒服服洗个澡躺下', type:'lazy' },
+    { text:'第一句话先问：“二场管饭吗？不管饭我可不去啊，除非你们买好零食等我。”', type:'snack' }
+  ]},
+  { text:'如果你是导演，想在年会现场偷偷藏一个“彩蛋”，你会选？', options:[
+    { text:'加个“惊喜盲盒任务”，随机抽观众完成一个搞笑小挑战，全场肯定沸腾', type:'maker' },
+    { text:'搞一面“拍立得照片墙”，大家随拍随贴，最后拼成一个巨大的协会 Logo', type:'shot' },
+    { text:'加个“隐藏才艺大赏”，给平时低调但身怀绝技的人一个炸场的机会', type:'star' },
+    { text:'在大家以为流程结束的时候，突然宣布加抽一个特等奖，或者给工作人员送惊喜', type:'guard' },
+    { text:'放一棵“心愿树”或一个信箱，让大家把今晚没来得及说出口的感慨写下来', type:'nook' }
+  ]}
+];
+
+/* =====================================================================
+   状态与元素
+   ===================================================================== */
+const state = {
+  i: 0,
+  answers: new Array(QUESTIONS.length).fill(null)   // 每项形如 [最符合下标, 其次符合下标] 或 null
+};
+let lastResult = null;
+let toastTimer = null;
+
+const $ = (sel) => document.querySelector(sel);
+const els = {
+  intro: $('#screen-intro'),
+  quiz: $('#screen-quiz'),
+  result: $('#screen-result'),
+  start: $('#btn-start'),
+  now: $('#q-now'),
+  all: $('#q-all'),
+  done: $('#q-done'),
+  bar: $('#q-bar'),
+  card: $('#q-card'),
+  wm: $('#q-wm'),
+  qText: $('#q-text'),
+  hint: $('#q-hint'),
+  options: $('#options'),
+  prev: $('#btn-prev'),
+  next: $('#btn-next'),
+  resName: $('#res-name'),
+  resQuote: $('#res-quote'),
+  resKw: $('#res-kw'),
+  alsoGrid: $('#also-grid'),
+  radarWrap: $('#radar-wrap'),
+  dimList: $('#dim-list'),
+  rankList: $('#rank-list'),
+  share: $('#btn-share'),
+  again: $('#btn-again'),
+  home: $('#btn-home'),
+  toast: $('#toast')
+};
+
+/* =====================================================================
+   流程
+   ===================================================================== */
+function switchScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.toggle('active', s.id === 'screen-' + name);
+  });
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  state.i = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  lastResult = null;
+  switchScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.i];
+  els.wm.textContent = String(state.i + 1).padStart(2,'0');
+  els.qText.textContent = q.text;
+
+  els.options.innerHTML = q.options.map((o, i) => `
+    <button type="button" class="opt" data-i="${i}" aria-pressed="false">
+      <span class="chip">${'ABCDE'[i]}</span>
+      <span class="opt-text">${o.text}</span>
+    </button>`).join('');
+
+  [...els.options.children].forEach((el, i) => {
+    el.style.animationDelay = (i * 42) + 'ms';
+  });
+
+  els.prev.style.display = state.i === 0 ? 'none' : '';
+  els.next.textContent = state.i === QUESTIONS.length - 1 ? '揭晓我的年会人格' : '下一题';
+
+  els.card.classList.remove('swap');
+  void els.card.offsetWidth;
+  els.card.classList.add('swap');
+
+  syncSelection();
+}
+
+function syncSelection(){
+  const a = state.answers[state.i] || [];
+
+  [...els.options.children].forEach((el, i) => {
+    const isMost = a[0] === i;
+    const isSecond = a[1] === i;
+    el.classList.toggle('is-most', isMost);
+    el.classList.toggle('is-second', isSecond);
+    el.setAttribute('aria-pressed', (isMost || isSecond) ? 'true' : 'false');
+    el.querySelector('.chip').textContent = isMost ? '①' : (isSecond ? '②' : 'ABCDE'[i]);
+  });
+
+  els.next.disabled = a.length < 2;
+  els.hint.textContent = a.length === 0
+    ? '先选出「最符合」的一项'
+    : a.length === 1
+      ? '再选出「其次符合」的一项'
+      : '选好啦，继续吧';
+  els.hint.classList.toggle('ready', a.length === 2);
+
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = state.answers.filter(a => a && a.length === 2).length;
+  els.bar.style.width = (done / QUESTIONS.length * 100).toFixed(2) + '%';
+  els.done.textContent = '已答 ' + done + ' 题';
+  els.now.textContent = String(state.i + 1).padStart(2,'0');
+  els.all.textContent = String(QUESTIONS.length);
+}
+
+/* 选项交互：0 个 → 选最符合；1 个 → 选其次；已满 → 替换或取消 */
+els.options.addEventListener('click', (e) => {
+  const btn = e.target.closest('.opt');
+  if (!btn) return;
+  const idx = Number(btn.dataset.i);
+  const cur = state.answers[state.i] || [];
+  let next;
+
+  if (cur.length === 0) {
+    next = [idx];
+  } else if (cur.length === 1) {
+    next = cur[0] === idx ? [] : [cur[0], idx];
+  } else {
+    if (cur[0] === idx) next = [cur[1]];        // 取消最符合，其次递补
+    else if (cur[1] === idx) next = [cur[0]];   // 取消其次
+    else next = [cur[0], idx];                  // 替换其次
+  }
+
+  state.answers[state.i] = next.length ? next : null;
+  syncSelection();
+});
+
+els.next.addEventListener('click', () => {
+  const a = state.answers[state.i] || [];
+  if (a.length < 2) return;
+  if (state.i < QUESTIONS.length - 1) {
+    state.i += 1;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finishQuiz();
+  }
+});
+
+els.prev.addEventListener('click', () => {
+  if (state.i === 0) return;
+  state.i -= 1;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+els.start.addEventListener('click', startQuiz);
+els.again.addEventListener('click', startQuiz);
+els.home.addEventListener('click', () => switchScreen('intro'));
+
+/* =====================================================================
+   计分
+   ===================================================================== */
+function computeResult(){
+  const typeScore = {};
+  const mostHits = {};
+  const dimRaw = {};
+  TYPE_ORDER.forEach(id => { typeScore[id] = 0; mostHits[id] = 0; });
+  DIMS.forEach(d => { dimRaw[d.id] = 0; });
+
+  QUESTIONS.forEach((q, qi) => {
+    const a = state.answers[qi];
+    if (!a || !a.length) return;
+    a.forEach((optIdx, rank) => {
+      const typeId = q.options[optIdx].type;
+      const pts = rank === 0 ? 2 : 1;
+      typeScore[typeId] += pts;
+      if (rank === 0) mostHits[typeId] += 1;
+      TYPE_DIMS[typeId].forEach(dimId => { dimRaw[dimId] += pts; });
+    });
+  });
+
+  // 全部人格按得分排序；并列时依次比较：最符合次数 → 关联维度总分 → 固定顺序
+  const ranking = TYPE_ORDER.map((id, order) => ({
+    id,
+    score: typeScore[id],
+    most: mostHits[id],
+    dimSum: TYPE_DIMS[id].reduce((s, d) => s + dimRaw[d], 0),
+    order
+  })).sort((a, b) =>
+    b.score - a.score ||
+    b.most - a.most ||
+    b.dimSum - a.dimSum ||
+    a.order - b.order
+  );
+  const best = ranking[0].id;
+
+  // 雷达：各维度得分 ÷ 五维总得分，合计 100%（最大余数法处理四舍五入）
+  const dimTotal = DIMS.reduce((s, d) => s + dimRaw[d.id], 0) || 1;
+  const exact = DIMS.map(d => dimRaw[d.id] / dimTotal * 100);
+  const pctInt = exact.map(v => Math.floor(v));
+  const remain = 100 - pctInt.reduce((s, v) => s + v, 0);
+  exact
+    .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i)
+    .slice(0, Math.max(0, remain))
+    .forEach(o => { pctInt[o.i] += 1; });
+  const dimPct = {};
+  DIMS.forEach((d, i) => { dimPct[d.id] = pctInt[i]; });
+
+  return { best, ranking, typeScore, dimRaw, dimPct };
+}
+
+/* =====================================================================
+   结果页渲染
+   ===================================================================== */
+function finishQuiz(silent){
+  const res = computeResult();
+  lastResult = res;
+  renderResult(res);
+  switchScreen('result');
+  if (!silent) celebrate();
+}
+
+function renderResult(res){
+  const main = res.ranking[0];
+  const t = TYPES[main.id];
+
+  els.resName.innerHTML = `${t.name}<span class="bang">！！！</span>`;
+
+  // 按逗号切分并整段包裹，换行只发生在标点处
+  const segs = t.quote.split('，');
+  els.resQuote.innerHTML = segs.map((seg, i) => {
+    const prefix = i === 0 ? '<span class="dash">——</span>' : '';
+    const suffix = i < segs.length - 1 ? '，' : '';
+    return `<span class="q-seg">${prefix}${seg}${suffix}</span>`;
+  }).join('');
+
+  els.resKw.innerHTML = t.keywords.map(k => `<span class="kw">${k}</span>`).join('');
+
+  // 第二、第三人格
+  els.alsoGrid.innerHTML = res.ranking.slice(1, 3).map((r, i) => `
+    <div class="also-card">
+      <div class="also-head">
+        <span class="also-rank">${i + 2}</span>
+        <span class="also-name">${TYPES[r.id].name}</span>
+        <span class="also-score">${r.score} 分</span>
+      </div>
+      <p class="also-quote">${TYPES[r.id].quote}</p>
+    </div>`).join('');
+
+  const values = DIMS.map(d => res.dimPct[d.id]);
+  els.radarWrap.innerHTML = radarSVG(values) +
+    `<p class="radar-scale">外圈刻度 ${radarScaleMax(values)}%</p>`;
+
+  let topId = DIMS[0].id;
+  DIMS.forEach(d => { if (res.dimPct[d.id] > res.dimPct[topId]) topId = d.id; });
+
+  els.dimList.innerHTML = DIMS.map(d => {
+    const isTop = d.id === topId;
+    return `
+      <li class="dim-row ${isTop ? 'top' : ''}">
+        <span class="dim-name">${d.name}${isTop ? '<em>主场</em>' : ''}</span>
+        <span class="dim-track"><i data-pct="${res.dimPct[d.id]}"></i></span>
+        <span class="dim-val">${res.dimPct[d.id]}%</span>
+      </li>`;
+  }).join('');
+
+  // 全部 10 种人格的得分排行
+  const topScore = main.score || 1;
+  els.rankList.innerHTML = res.ranking.map((r, i) => `
+    <li class="rank-row r${i + 1}">
+      <span class="rank-no">${String(i + 1).padStart(2, '0')}</span>
+      <span class="rank-name">${TYPES[r.id].name}</span>
+      <span class="rank-track"><i data-pct="${Math.round(r.score / topScore * 100)}"></i></span>
+      <span class="rank-score">${r.score}</span>
+    </li>`).join('');
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => {
+    els.dimList.querySelectorAll('.dim-track i').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+    els.rankList.querySelectorAll('.rank-track i').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  });
+
+  if (reduce) {
+    paintRadar(values, 1);
+  } else {
+    animateRadar(values);
+  }
+}
+
+function polar(cx, cy, r, deg){
+  const a = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+}
+
+/* 雷达外圈刻度：取最高维度向上取整，留一格余量，避免图形贴边 */
+function radarScaleMax(values){
+  const m = Math.max(...values, 1);
+  return Math.min(100, Math.max(30, Math.ceil((m + 1) / 10) * 10));
+}
+
+function radarSVG(values){
+  const W = 440, H = 430, cx = 220, cy = 210, R = 118, LR = 148;
+  const n = DIMS.length;
+
+  const rings = [0.2, 0.4, 0.6, 0.8, 1].map(f => {
+    const pts = DIMS.map((_, i) =>
+      polar(cx, cy, R * f, i * 360 / n).map(v => v.toFixed(1)).join(',')
+    ).join(' ');
+    return `<polygon points="${pts}" fill="${f === 1 ? 'rgba(255,253,248,.55)' : 'none'}" stroke="rgba(59,46,36,${f === 1 ? .18 : .075})" stroke-width="1"/>`;
+  }).join('');
+
+  const axes = DIMS.map((_, i) => {
+    const [x, y] = polar(cx, cy, R, i * 360 / n);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(59,46,36,.09)" stroke-width="1"/>`;
+  }).join('');
+
+  const labels = DIMS.map((d, i) => {
+    const [x, y] = polar(cx, cy, LR, i * 360 / n);
+    const anchor = Math.abs(x - cx) < 12 ? 'middle' : (x > cx ? 'start' : 'end');
+    return `<text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="${anchor}" class="radar-name">${d.name}</text>
+            <text x="${x.toFixed(1)}" y="${(y + 16).toFixed(1)}" text-anchor="${anchor}" class="radar-val">${values[i]}%</text>`;
+  }).join('');
+
+  const zero = DIMS.map(() => `${cx},${cy}`).join(' ');
+
+  return `<svg id="radar-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="年会能量雷达图">
+    <defs>
+      <radialGradient id="radarFill" cx="50%" cy="50%" r="65%">
+        <stop offset="0%" stop-color="#C2954A" stop-opacity=".30"/>
+        <stop offset="100%" stop-color="#9E2B21" stop-opacity=".15"/>
+      </radialGradient>
+    </defs>
+    ${rings}${axes}
+    <polygon class="radar-area" points="${zero}" fill="url(#radarFill)" stroke="#9E2B21" stroke-width="2" stroke-linejoin="round"/>
+    ${DIMS.map(() => `<circle class="radar-dot" cx="${cx}" cy="${cy}" r="4.2" fill="#C2954A" stroke="#FFFDF8" stroke-width="2" style="opacity:0"/>`).join('')}
+    ${labels}
+  </svg>`;
+}
+
+function paintRadar(values, progress){
+  const svg = document.getElementById('radar-svg');
+  if (!svg) return;
+  const poly = svg.querySelector('.radar-area');
+  const dots = svg.querySelectorAll('.radar-dot');
+  const cx = 220, cy = 210, R = 118;
+  const chartMax = radarScaleMax(values);
+
+  poly.setAttribute('points', values.map((v, i) => {
+    const r = Math.max(1, R * (v / chartMax) * progress);
+    return polar(cx, cy, r, i * 72).map(n => n.toFixed(2)).join(',');
+  }).join(' '));
+
+  dots.forEach((dot, i) => {
+    const [x, y] = polar(cx, cy, Math.max(1, R * (values[i] / chartMax) * progress), i * 72);
+    dot.setAttribute('cx', x.toFixed(2));
+    dot.setAttribute('cy', y.toFixed(2));
+    dot.style.opacity = String(progress);
+  });
+}
+
+function animateRadar(values){
+  const start = performance.now();
+  const dur = 1100;
+  function frame(now){
+    const p = Math.min(1, (now - start) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    paintRadar(values, e);
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* =====================================================================
+   分享 / 提示 / 彩纸
+   ===================================================================== */
+function buildShareText(){
+  if (!lastResult) return '';
+  const t = TYPES[lastResult.best];
+  const near = lastResult.ranking.slice(1, 3).map(r => TYPES[r.id].name).join('、');
+  const dimText = DIMS.map(d => `${d.name} ${lastResult.dimPct[d.id]}%`).join(' · ');
+  return `【书香大使协会 2027 年会 · 人格测试】\n` +
+         `我的年会人格是「${t.name}」——${t.quote}\n` +
+         `你还有可能是：${near}\n` +
+         `能量雷达：${dimText}\n` +
+         `用心用情创造，共赴幸福生活。`;
+}
+
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    throw new Error('clipboard unavailable');
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+}
+
+els.share.addEventListener('click', async () => {
+  if (!lastResult) return;
+  const ok = await copyText(buildShareText());
+  toast(ok ? '已复制，去分享给小伙伴吧' : '复制失败，请长按选择文字');
+});
+
+function toast(msg){
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2300);
+}
+
+function celebrate(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#C2954A','#9E2B21','#E3C98F','#D9795F','#8FA07E'];
+  for (let i = 0; i < 34; i++) {
+    const bit = document.createElement('i');
+    bit.className = 'confetti';
+    bit.style.left = (Math.random() * 100) + 'vw';
+    bit.style.width = (5 + Math.random() * 6) + 'px';
+    bit.style.height = (8 + Math.random() * 8) + 'px';
+    bit.style.background = colors[Math.floor(Math.random() * colors.length)];
+    bit.style.animationDelay = (Math.random() * 0.45) + 's';
+    bit.style.animationDuration = (1.9 + Math.random() * 1.3) + 's';
+    bit.style.opacity = String(0.55 + Math.random() * 0.35);
+    document.body.appendChild(bit);
+    setTimeout(() => bit.remove(), 4000);
+  }
+}
+
+/* =====================================================================
+   初始化（附设计预览：网址后加 ?preview=quiz 或 ?preview=result）
+   ===================================================================== */
+els.all.textContent = String(QUESTIONS.length);
+renderQuestion();
+
+const preview = new URLSearchParams(location.search).get('preview');
+if (preview === 'quiz') {
+  startQuiz();
+  state.i = 2;
+  state.answers[0] = [1, 0];
+  state.answers[1] = [0, 2];
+  renderQuestion();
+} else if (preview === 'result') {
+  QUESTIONS.forEach((q, qi) => {
+    const most = q.options.findIndex(o => o.type === 'atmo');
+    const second = q.options.findIndex(o => o.type === 'star');
+    const a = most >= 0 ? most : 0;
+    let b = second >= 0 ? second : (a === 1 ? 0 : 1);
+    if (b === a) b = (a + 1) % 5;
+    state.answers[qi] = [a, b];
+  });
+  finishQuiz(true);
+}
+</script>
+</body>
+</html>
